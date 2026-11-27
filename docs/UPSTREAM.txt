@@ -1,0 +1,3 @@
+Source: XiONDiGiTaL/EmblemWeave
+Commit: c48c9400ba1d445a9e772f6622d23d058a404913
+GPL-3.0-only. See README.ko.txt for adaptations.

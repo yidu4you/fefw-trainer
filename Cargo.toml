@@ -1,0 +1,28 @@
+[package]
+name = "fefw-cheats-standalone"
+version = "0.0.1"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Unofficial memory trainer for fefw-recomp / ObeliskChamber (Windows). Fork of EmblemWeave."
+readme = "README.md"
+publish = false
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+roxmltree = "0.20"
+ruzstd = "0.7"
+[dependencies.windows-sys]
+version = "0.59"
+features = ["Win32_Foundation","Win32_System_Diagnostics_Debug","Win32_System_Diagnostics_ToolHelp","Win32_System_Memory","Win32_System_Threading","Win32_UI_Input_XboxController"]
+[profile.release]
+opt-level = 2
+strip = true
+
+[workspace]
+
+[features]
+default = []
+dev-tools = []

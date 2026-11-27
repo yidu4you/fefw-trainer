@@ -1,0 +1,72 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --release --locked
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          OUT="FEFW-Trainer-v${VERSION}"
+          mkdir -p "dist/$OUT/third-party-licenses"
+          cp target/release/fefw-cheats-standalone.exe "dist/$OUT/FEFW-Trainer.exe"
+          cp LICENSE "dist/$OUT/LICENSE.txt"
+          cp README.md NOTICE.md THIRD-PARTY-NOTICES.md "dist/$OUT/"
+          cp docs/CHANGELOG.md "dist/$OUT/"
+          # Collect license files of every registry dependency.
+          cargo metadata --format-version 1 --locked > metadata.json
+          python - "$OUT" <<'PY'
+          import json, os, shutil, sys, glob
+          out = sys.argv[1]
+          meta = json.load(open("metadata.json", encoding="utf-8"))
+          for pkg in meta["packages"]:
+              if not (pkg.get("source") or "").startswith("registry+"):
+                  continue
+              root = os.path.dirname(pkg["manifest_path"])
+              dest = os.path.join("dist", out, "third-party-licenses", f'{pkg["name"]}-{pkg["version"]}')
+              for pattern in ("LICENSE*", "LICENCE*", "COPYING*", "UNLICENSE*", "NOTICE*"):
+                  for f in glob.glob(os.path.join(root, pattern)):
+                      if os.path.isfile(f):
+                          os.makedirs(dest, exist_ok=True)
+                          shutil.copy(f, dest)
+          PY
+          cd dist && 7z a "${OUT}-Windows-x64.zip" "$OUT" > /dev/null
+          echo "ZIP=dist/${OUT}-Windows-x64.zip" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FEFW-Trainer-Windows-x64
+          path: ${{ env.ZIP }}
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP }}
+          generate_release_notes: true

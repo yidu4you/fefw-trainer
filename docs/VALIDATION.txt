@@ -1,0 +1,41 @@
+Results below were recorded on internal build 0.3.4 (published as 0.0.1).
+
+Production release build without dev-tools: PASS
+Developer mock probe marker excluded from production executable: PASS
+Native UI render (same source, renderer-only dev feature): PASS
+Legacy Obelisk settings migrated to fefw.exe and revision persisted: PASS
+
+running 30 tests
+test cheats::extended_diagnostics_tests::host_default_plan_includes_data_after_two_gib ... ok
+test cheats::extended_diagnostics_tests::numeric_diagnostics_prioritize_hp_passes_but_do_not_validate_them ... ok
+test cheats::observed_layout_regressions::hp_hold_uses_explicit_target_and_preserves_base_hp ... ok
+test cheats::observed_layout_regressions::quick_level_keeps_cumulative_experience_consistent ... ok
+test cheats::observed_layout_regressions::stale_or_invalid_base_stats_are_not_written ... ok
+test cheats::reference_diagnostic_tests::supplied_values_rank_samples_without_accepting_bad_records ... ok
+test cheats::scanner_regressions::guest_heap_plan_is_not_capped_at_two_gib ... ok
+test cheats::observed_layout_regressions::real_log_record_hp55_level31_is_a_candidate_with_base_hp25 ... ok
+test cheats::tests::a_one_slot_gear_item_is_left_alone ... ok
+test cheats::tests::aob_patterns ... ok
+test cheats::scanner_regressions::failed_large_read_retries_pages_and_keeps_cross_page_record ... ok
+test cheats::tests::aob_scan_finds_every_copy ... ok
+test cheats::tests::ce_tables_resolve_and_scan ... ok
+test cheats::tests::conditionals_and_keys ... ok
+test cheats::scanner_regressions::heap_precedes_large_alias_and_packed_records_are_found ... ok
+test cheats::tests::item_gains_are_multiplied_once ... ok
+test cheats::tests::live_game_memory ... ignored
+test cheats::tests::live_units ... ignored
+test cheats::tests::loops_write_runs ... ok
+test cheats::tests::static_store_and_pointer_chain ... ok
+test default_target_tests::fresh_and_legacy_settings_use_fefw_by_default ... ok
+test default_target_tests::later_explicit_obelisk_selection_is_remembered ... ok
+test cheats::tests::finds_unit_records ... ok
+test savefile::standalone_tests::reads_save_clock_and_convoy_without_writing ... ok
+test pages::cheats::standalone_tests::emergency_stop_clears_pending_and_active_writes ... ok
+test savefile::standalone_tests::rejects_invalid_clock_and_container ... ok
+test cheats::tests::unit_cheats_hold_and_revive ... ok
+test cheats::scanner_regressions::diagnostics_count_signature_rejections_without_accepting_them ... ok
+test slot_tests::multiple_slots_require_selection_and_exclude_backups ... ok
+test cheats::scanner_regressions::unreadable_pages_are_reported_instead_of_silent_success ... ok
+
+test result: ok. 28 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

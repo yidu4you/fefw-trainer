@@ -1,0 +1,22 @@
+# Build output
+/target/
+*.exe
+*.pdb
+*.zip
+
+# Runtime files written next to the executable
+trainer-settings.json
+diagnostics/
+cheats/
+
+# Game saves (never commit)
+Auto
+Chapter_*
+*.bak/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

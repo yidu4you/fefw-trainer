@@ -1,0 +1,14 @@
+Source review (not a live-game compatibility guarantee)
+
+ObeliskChamber commit: 8c78870397d8c7d862cba628dac6b9c2ac775190
+https://github.com/xinthefreefallxai/ObeliskChamber/blob/8c78870397d8c7d862cba628dac6b9c2ac775190/runtime/include/nxrt/memory.h
+Main: 0x7100000000; Heap: 0x7800000000; Heap max: 0x300000000; Alias: 0x6000000000
+https://github.com/xinthefreefallxai/ObeliskChamber/blob/8c78870397d8c7d862cba628dac6b9c2ac775190/README.md
+Game executable: ObeliskChamber.exe (launcher excluded)
+https://github.com/xinthefreefallxai/ObeliskChamber/blob/8c78870397d8c7d862cba628dac6b9c2ac775190/runtime/games/ObeliskChamber/ObeliskChamber_saveslot.cpp
+Account save subfolders: 000, 001, ...; backup subfolders: <slot>.bak
+
+Additional target: https://github.com/metrist38/fefw-recomp
+Game executable: fefw.exe (launcher excluded)
+
+See VALIDATION.txt for mocked native-process checks and automated tests.
