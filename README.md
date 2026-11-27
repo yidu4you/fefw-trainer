@@ -1,8 +1,6 @@
 # FEFW Trainer
 
-[fefw-recomp](https://github.com/metrist38/fefw-recomp)와 [ObeliskChamber](https://github.com/xinthefreefallxai/ObeliskChamber)에서 동작하는 Windows용 비공식 메모리 트레이너입니다. [EmblemWeave](https://github.com/XiONDiGiTaL/EmblemWeave)의 치트 기능을 단독 프로그램으로 분리하고 수정했습니다.
-
-> **비공식 팬 프로젝트입니다.** Nintendo, Intelligent Systems, 각 게임·포트 제작자 및 EmblemWeave 원작자와 관련이 없고, 이들의 보증을 받지 않았습니다. 이 저장소에는 게임 코드, 에셋, 롬, 키, 치트 코드가 포함되어 있지 않습니다. 정품으로 직접 소유한 게임에서 싱글플레이 용도로만 사용하세요.
+> **비공식 팬 프로젝트입니다.** 이 저장소에는 게임 코드, 에셋, 롬, 키, 치트 코드가 포함되어 있지 않습니다. 정품으로 직접 소유한 게임에서 싱글플레이 용도로만 사용하세요.
 
 ## 기능
 
@@ -64,9 +62,6 @@ GitHub Actions(`.github/workflows/build.yml`)는 push마다 테스트와 빌드�
 
 ## 라이선스
 
-[GPL-3.0-only](LICENSE)
-
-- 원본: EmblemWeave, Copyright (c) 2026 XiON (commit `c48c940`)
-- 수정: etree, 2026-11
+[GPL-3.0-only](LICENSE). 원본 저작권과 수정 내역은 [NOTICE.md](NOTICE.md)를 참고하세요.
 
 이 프로그램은 어떠한 보증도 없이 제공됩니다. 자세한 내용은 라이선스 15–16조를 참고하세요.
